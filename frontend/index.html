@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日式求籤祈福系統</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1>神社御神籤</h1>
+        <button id="history-btn" class="nav-btn">📜 歷史紀錄</button>
+    </header>
+
+    <main>
+        <section class="shrine-container">
+            <div id="omikuji-box" class="omikuji-box locked">
+                <div class="hole"></div>
+                <div class="label">御神籤</div>
+                <div class="stick" id="stick"></div>
+            </div>
+
+            <div class="interaction-area">
+                <div class="coin-slot">
+                    <div class="slot-hole"></div>
+                    <span>投幣口 (100円)</span>
+                </div>
+                <div id="coin" class="coin">100円</div>
+            </div>
+            
+            <p id="instruction" class="instruction">點擊硬幣投入 100 日圓以解鎖求籤</p>
+        </section>
+    </main>
+
+    <!-- Result Modal -->
+    <dialog id="result-modal" class="modal">
+        <div class="modal-content result-content">
+            <button id="close-result" class="close-btn">&times;</button>
+            <h2 id="result-title" class="result-title">大吉</h2>
+            <p id="result-poem" class="result-poem">春風得意馬蹄疾...</p>
+            <div id="result-details" class="result-details">
+                <!-- Details will be injected here -->
+            </div>
+        </div>
+    </dialog>
+
+    <!-- History Sidebar -->
+    <aside id="history-sidebar" class="sidebar">
+        <div class="sidebar-header">
+            <h2>我的求籤紀錄</h2>
+            <button id="close-history" class="close-btn">&times;</button>
+        </div>
+        <div id="history-list" class="history-list">
+            <!-- History items will be injected here -->
+            <p class="empty-msg">尚無求籤紀錄，投入 100 日圓來求取你的第一支籤吧！</p>
+        </div>
+    </aside>
+    <div id="sidebar-overlay" class="overlay"></div>
+
+    <script src="/js/api.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>
